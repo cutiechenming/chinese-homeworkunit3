@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第三单元自测讲评 - 九年级语文</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f0f9ff;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            background-image: linear-gradient(120deg, #f0f9ff 0%, #e6f7ff 100%);
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 120, 215, 0.15);
+            padding: 30px;
+            border: 3px solid #4aa8ff;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px dashed #4aa8ff;
+        }
+        
+        h1 {
+            color: #ff6b6b;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0 #ffeaa7;
+        }
+        
+        .subtitle {
+            color: #00a8ff;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        .section {
+            margin-bottom: 35px;
+            padding: 20px;
+            border-radius: 12px;
+            background-color: #f8fbff;
+            border-left: 5px solid #4aa8ff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .section:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 120, 215, 0.15);
+        }
+        
+        .section-title {
+            color: #ff6b6b;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #ffeaa7;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 10px;
+            border: 2px solid #e6f7ff;
+        }
+        
+        .question-number {
+            display: inline-block;
+            background-color: #4aa8ff;
+            color: white;
+            width: 28px;
+            height: 28px;
+            line-height: 28px;
+            text-align: center;
+            border-radius: 50%;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .question-content {
+            margin: 15px 0;
+            padding-left: 10px;
+        }
+        
+        .points {
+            color: #ff6b6b;
+            font-weight: bold;
+            background-color: #ffeaa7;
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .answer-btn, .analysis-btn {
+            display: inline-block;
+            background-color: #4aa8ff;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 10px 5px 10px 0;
+            transition: all 0.3s;
+            box-shadow: 0 3px 0 #0077cc;
+        }
+        
+        .answer-btn:hover, .analysis-btn:hover {
+            background-color: #0077cc;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 0 #005599;
+        }
+        
+        .analysis-btn {
+            background-color: #00cc88;
+            box-shadow: 0 3px 0 #00aa66;
+        }
+        
+        .analysis-btn:hover {
+            background-color: #00aa66;
+            box-shadow: 0 5px 0 #008855;
+        }
+        
+        .answer-box, .analysis-box {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            background-color: #f0fff8;
+            border: 2px solid #00cc88;
+        }
+        
+        .answer-box {
+            background-color: #fff9f0;
+            border: 2px solid #ffcc00;
+        }
+        
+        .highlight {
+            background-color: #fff9c4;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-weight: bold;
+            color: #d35400;
+        }
+        
+        .key-point {
+            color: #ff6b6b;
+            font-weight: bold;
+            border-left: 3px solid #ff6b6b;
+            padding-left: 10px;
+            margin: 8px 0;
+        }
+        
+        .poem-analysis, .translation {
+            background-color: #f0f8ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 2px dashed #4aa8ff;
+        }
+        
+        .analysis-title {
+            color: #4aa8ff;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .reading-tips {
+            background-color: #e6f7ff;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #4aa8ff;
+        }
+        
+        .character-highlight {
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px dashed #4aa8ff;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>第三单元自测讲评</h1>
+            <div class="subtitle">九年级语文 · 总分100分 · 时间90分钟</div>
+        </div>
+        
+        <!-- 第一部分：基础知识 -->
+        <div class="section" id="part1">
+            <div class="section-title">
+                <span>第一部分：基础知识</span>
+                <span class="points">18分</span>
+            </div>
+            
+            <!-- 第1题 -->
+            <div class="question">
+                <div>
+                    <span class="question-number">1</span>
+                    <span>填写古诗文名句或作者、作品名。（<span class="points">8分</span>）</span>
+                </div>
+                <div class="question-content">
+                    <p>（1）以中有足乐者，______。（______《送东阳马生序》）</p>
+                    <p>（2）______，衡阳雁去无留意。（范仲淹《______》）</p>
+                    <p>（3）会挽雕弓如满月，______。（______《江城子·密州出猎》）</p>
+                    <p>（4）______，八年风味徒思浙。（秋瑾《满江红》）</p>
+                </div>
+                <button class="answer-btn" onclick="toggleAnswer('answer1')">显示答案</button>
+                <button class="analysis-btn" onclick="toggleAnalysis('analysis1')">详细解析</button>
+                
+                <div class="answer-box" id="answer1">
+                    <p><strong>参考答案：</strong></p>
+                    <p>（1）<span class="highlight">不知口体之奉不若人也</span>，<span class="highlight">宋濂</span></p>
+                    <p>（2）<span class="highlight">塞下秋来风景异</span>，<span class="highlight">渔家傲·秋思</span></p>
+                    <p>（3）<span class="highlight">西北望，射天狼</span>，<span class="highlight">苏轼</span></p>
+                    <p>（4）<span class="highlight">四面歌残终破楚</span></p>
+                </div>
+                
+                <div class="analysis-box" id="analysis1">
+                    <p><strong>解题思路：</strong></p>
+                    <p>1. 这些题目考查的是对课内古诗文的背诵和记忆，需要平时多读多背。</p>
+                    <p>2. 注意易错字：第(1)题"奉"不要写成"俸"；第(2)题"塞下"不要写成"赛下"；第(4)题"残"不要写成"惨"。</p>
+                    <p>3. 第(3)题注意"雕弓"的"雕"字写法，以及"天狼"指天狼星，在古代诗词中常比喻敌人。</p>
+                    <p class="key-point">关键点：熟记课内古诗文，注意作者和作品名的对应关系。</p>
+                </div>
+            </div>
+            
+            <!-- 第2题 -->
+            <div class="question">
+                <div>
+                    <span class="question-number">2</span>
+                    <span>阅读下面一段文字，完成题目。（<span class="points">6分</span>）</span>
+                </div>
+                <div class="question-content">
+                    <p>大凡美好而令人珍视的事情，都需要将心绪沉淀，慢慢欣赏。落雪之夜，围一只红泥小炉，读一本旧书，品一杯苦茶香míng（    ）。步山（    ）从容，心境澄明。也只有气定神闲、内心宁静的人，才能听见自己灵魂的呼吸，那是一种心灵的优雅。</p>
+                    <p>树木失去了根就会枯萎，______，______。世界无限广阔，我们渴望到广阔的天地去闯荡，但请记住，一定不要迷失了回家的路。拥有精神家园，才能获得心灵的宁静。</p>
+                    <p>（1）给文中加点的字注音。（2分）<br>沉淀（    ） 澄明（    ）</p>
+                    <p>（2）根据拼音写汉字。（2分）<br>香míng（    ） 步山（    ）</p>
+                    <p>（3）仿照画波浪线的句子，在横线上补写两个句子，使之构成一组排比句。（2分）</p>
+                </div>
+                <button class="answer-btn" onclick="toggleAnswer('answer2')">显示答案</button>
+                <button class="analysis-btn" onclick="toggleAnalysis('analysis2')">详细解析</button>
+                
+                <div class="answer-box" id="answer2">
+                    <p><strong>参考答案：</strong></p>
+                    <p>（1）沉淀（<span class="highlight">diàn</span>） 澄明（<span class="highlight">chéng</span>）</p>
+                    <p>（2）香míng（<span class="highlight">茗</span>） 步山（<span class="highlight">履</span>）</p>
+                    <p>（3）<span class="highlight">江河失去了源头就会干涸</span>，<span class="highlight">灵魂失去了家园就会堕落</span></p>
+                </div>
+                
+                <div class="analysis-box" id="analysis2">
+                    <p><strong>解题思路：</strong></p>
+                    <p>1. 注音题："沉淀"的"淀"读diàn，四声；"澄明"的"澄"读chéng，二声，不要读成dèng。</p>
+                    <p>2. 根据拼音写汉字："香míng"指茶，应写为"茗"；"步山"后面应填"履"，指鞋，引申为脚步。</p>
+                    <p>3. 仿写排比句：分析原句"树木失去了根就会枯萎"，句式是"______失去了______就会______"，内容上要表达失去根本的后果。仿写的句子需要结构相同，意义相关，构成排比。</p>
+                    <p class="key-point">关键点：排比句要求结构相似、内容相关、语气一致。</p>
+                </div>
+            </div>
+            
+            <!-- 第3题 -->
+            <div class="question">
+                <div>
+                    <span class="question-number">3</span>
+                    <span>下列句子中，加点成语使用有误的一项是（ ）（<span class="points">2分</span>）</span>
+                </div>
+                <div class="question-content">
+                    <p>A. 谷雨时节，秧苗初插，作物新种，牡丹吐蕊。大江南北，呈现出一片欣欣向荣的景象。</p>
+                    <p>B. 沧海桑田的变化让人意想不到，就像已经走过了四十八年改革开放历程的连云港，如今在苏北这片大地上，发生了翻天覆地的变化。</p>
+                    <p>C. 冬奥会上，中国队不负众望，选手表现可圈可点，令人叹为观止。</p>
+                    <p>D. 美国政府在目前全球抗击疫情的严峻形势下，不仅不积极参与，还处处"甩锅"，甚至做出了拒绝向"世卫组织"缴纳会费的决定，真可谓是"煞费苦心"。</p>
+                </div>
+                <button class="answer-btn" onclick="toggleAnswer('answer3')">显示答案</button>
+                <button class="analysis-btn" onclick="toggleAnalysis('analysis3')">详细解析</button>
+                
+                <div class="answer-box" id="answer3">
+                    <p><strong>参考答案：</strong><span class="highlight">C</span></p>
+                </div>
+                
+                <div class="analysis-box" id="analysis3">
+                    <p><strong>解题思路：</strong></p>
+                    <p>1. "叹为观止"的意思是赞美所见到的事物好到了极点，一般用于形容美好的事物。</p>
+                    <p>2. C句中说的是"选手表现可圈可点"，意思是表现不错，值得肯定，但还没有到"好到极点"的程度，所以使用"叹为观止"不太恰当。</p>
+                    <p>3. 其他选项成语使用正确：A"欣欣向荣"形容草木茂盛，比喻事业蓬勃发展；B"沧海桑田"比喻世事变化很大；D"煞费苦心"形容费尽心思，这里含贬义，符合语境。</p>
+                    <p class="key-point">关键点：理解成语的本义和引申义，注意使用对象和感情色彩。</p>
+                </div>
+            </div>
+            
+            <!-- 第4题 -->
+            <div class="question">
+                <div>
+                    <span class="question-number">4</span>
+                    <span>下列句子没有语病的一项是（ ）（<span class="points">2分</span>）</span>
+                </div>
+                <div class="question-content">
+                    <p>A. 网购之所以让那么多网友着迷的重要原因，是因为他们在下单后输入账号密码时基本没有感觉到是在花钱。</p>
+                    <p>B. 3月12日植树节，张家界某中学全体师生参与植树活动，践行了"绿水青山，就是金山银山"。</p>
+                    <p>C. 举办亚洲文明对话大会，体现了中国对构建人类命运共同体、探索解决世界和亚洲所面临问题的务实行动和深邃思考。</p>
+                    <p>D. 河北、辽宁、江苏、福建、湖北、湖南、广东、重庆8个省市发布了本省份高考综合改革方案，八省市都采用了"3+1+2"模式。</p>
+                </div>
+                <button class="answer-btn" onclick="toggleAnswer('answer4')">显示答案</button>
+                <button class="analysis-btn" onclick="toggleAnalysis('analysis4')">详细解析</button>
+                
+                <div class="answer-box" id="answer4">
+                    <p><strong>参考答案：</strong><span class="highlight">D</span></p>
+                </div>
+                
+                <div class="analysis-box" id="analysis4">
+                    <p><strong>解题思路：</strong></p>
+                    <p>1. A句句式杂糅，"之所以"和"的重要原因"重复，应去掉其中一个。</p>
+                    <p>2. B句成分残缺，应在句末加上"的理念"。</p>
+                    <p>3. C句语序不当，应先说"亚洲"再说"世界"，改为"探索解决亚洲和世界所面临问题的务实行动和深邃思考"。</p>
+                    <p>4. D句没有语病，表达准确清晰。</p>
+                    <p class="key-point">关键点：检查句子是否有成分残缺、搭配不当、语序混乱、句式杂糅等问题。</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 第二部分：阅读理解 -->
+        <div class="section" id="part2">
+            <div class="section-title">
+                <span>第二部分：阅读理解</span>
+                <span class="points">42分</span>
+            </div>
+            
+            <!-- 诗词鉴赏 -->
+            <div class="question">
+                <div>
+                    <span class="question-number">5-6</span>
+                    <span>阅读《太常引·建康中秋夜为吕叔潜赋》，完成题目。（<span class="points">5分</span>）</span>
+                </div>
+                <div class="question-content">
+                    <p><strong>太常引·建康中秋夜为吕叔潜赋</strong><br>辛弃疾</p>
+                    <p>一轮秋影转金波，飞镜又重磨。把酒问姮娥：被白发，欺人奈何？<br>
+                    乘风好去，长空万里，直下看山河。斫去桂婆娑，人道是，清光更多。</p>
+                </div>
+                
+                <!-- 古诗赏析 -->
+                <div class="poem-analysis">
+                    <div class="analysis-title">古诗赏析</div>
+                    <p>这首词是辛弃疾在中秋之夜为友人吕叔潜所作。词中通过描绘中秋明月，抒发了词人对时光流逝、功业未成的感慨，以及渴望扫清朝廷黑暗势力、收复失地的爱国情怀。</p>
+                    <p>上片写中秋月色和词人对白发渐生的感叹；下片想象乘风直上万里长空，俯瞰山河，并表达了要砍去月中桂树，让人间清光更多的愿望，这象征了词人想要清除朝廷中的投降势力，让国家重获光明的理想。</p>
+                </div>
+                
+                <div class="question">
+                    <div>
+                        <span class="question-number">5</span>
+                        <span>"斫去桂婆娑，人道是，清光更多"运用了怎样的表现手法？请简要赏析。（<span class="points">2分</span>）</span>
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer5')">显示答案</button>
+                    <button class="analysis-btn" onclick="toggleAnalysis('analysis5')">详细解析</button>
+                    
+                    <div class="answer-box" id="answer5">
+                        <p><strong>参考答案：</strong></p>
+                        <p>运用了<span class="highlight">想象、象征</span>的手法。作者幻想飞入月宫，砍去枝叶婆娑的桂树，洒向人间的月光会更多；形象、委婉地表达了作者要<span class="highlight">扫清朝廷一切投降势力，把光明带给人民</span>的报国理想和坚定信念。</p>
+                    </div>
+                    
+                    <div class="analysis-box" id="analysis5">
+                        <p><strong>解题思路：</strong></p>
+                        <p>1. 分析表现手法：先判断使用了哪些手法。"斫去桂婆娑"是想象砍去月中的桂树，"清光更多"则象征了人世间的光明更多。</p>
+                        <p>2. 结合背景理解：辛弃疾是南宋爱国词人，当时朝廷主和派势力强大，所以这里的"桂婆娑"象征了朝廷中的投降势力。</p>
+                        <p>3. 组织答案：先点明手法，再分析手法在词中的具体体现，最后说明表达的情感或主旨。</p>
+                        <div class="reading-tips">
+                            <p><strong>阅读小贴士：</strong>古诗词中常用自然景物象征社会现实，如月亮象征思念、团圆，桂花象征功名等。</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div>
+                        <span class="question-number">6</span>
+                        <span>词中有对"白发欺人"的感叹，有"俯瞰山河""斫去桂树"的宏愿，请对其寓意作简要分析。（<span class="points">3分</span>）</span>
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer6')">显示答案</button>
+                    <button class="analysis-btn" onclick="toggleAnalysis('analysis6')">详细解析</button>
+                    
+                    <div class="answer-box" id="answer6">
+                        <p><strong>参考答案：</strong></p>
+                        <p>①"白发欺人"的感叹，表达了词人对<span class="highlight">时光流逝的感慨与功业难成的愤懑</span>。</p>
+                        <p>②"俯瞰山河"表达了词人对<span class="highlight">故国家园的眷念</span>。</p>
+                        <p>③"斫去桂婆娑"表现了词人<span class="highlight">坚定的报国理想：扫清朝廷的妥协投降力量，驱除入侵中原的外敌势力，把光明带到人间</span>。</p>
+                    </div>
+                    
+                    <div class="analysis-box" id="analysis6">
+                        <p><strong>解题思路：</strong></p>
+                        <p>1. 分析"白发欺人"：联系词人当时已中年，但抗金复国的理想尚未实现，白发象征岁月流逝，也暗示壮志未酬。</p>
+                        <p>2. 分析"俯瞰山河"：想象自己乘风直上，俯瞰万里山河，表达了词人对祖国大好河山的热爱和眷恋。</p>
+                        <p>3. 分析"斫去桂树"：桂树阴影遮蔽月光，象征朝廷中的黑暗势力，砍去桂树让清光更多，象征清除奸邪，让国家恢复光明。</p>
+                        <p class="key-point">关键点：结合辛弃疾的爱国情怀和南宋的社会背景理解词中意象的深层含义。</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 文言文阅读 -->
+            <div class="question">
+                <div>
+                    <span class="question-number">7-11</span>
+                    <span>阅读《江陵府曲江楼记》，完成题目。（<span class="points">14分</span>）</span>
+                </div>
+                <div class="question-content">
+                    <p><strong>江陵府曲江楼记</strong><br>朱熹</p>
+                    <p>广汉张侯敬夫守荆州之明年，岁丰人和，幕府无事。顾常病其学门之外，即阻高墙，无以宣畅郁湮，导迎清旷。乃直其南营门通道，以临台河，而取旁近废门旧额以榜之，且为楼观以表其上。</p>
+                    <p>敬夫一日与客往而登焉，则大江重湖，萦纡渺弥，一日千里；而西陵诸山，空濛晻霭，又皆隐见出没于云空烟水之外。敬夫于是顾而叹曰："此亦曲江公所谓江陵郡城南楼者邪？昔公去相而守于此，其平居暇日，登临赋咏，盖皆翛然有出尘之想。至其伤时感事，寤叹隐忧，则其心未尝一日不在于朝廷。而汲汲然惟恐其道之终不行也。於戏，悲夫！"乃书其榜曰"曲江之楼"，而以书来属予记之。</p>
+                </div>
+                
+                <!-- 文言文翻译 -->
+                <div class="translation">
+                    <div class="analysis-title">文言文翻译</div>
+                    <p><strong>第一段翻译：</strong>广汉张敬夫担任荆州知州的第二年，收成好百姓安乐，幕府中没有事。但他常为学宫门外被高墙阻隔，无法宣泄心中郁结、迎接清新空旷的景色而苦恼。于是就在南面开设通道，使其正对台河，并取附近废弃的旧门匾额挂上，还在上面建了楼观作为标志。</p>
+                    <p><strong>第二段翻译：</strong>敬夫有一天与客人一起登楼，只见长江和众多湖泊，曲折浩渺，一日千里；西陵的群山，空濛朦胧，又都隐约出没于云空烟水之外。敬夫于是回头感叹道："这不就是曲江公所说的江陵郡城南楼吗？当年曲江公离开相位到这里担任太守，平时闲暇时，登临赋诗，大概都有超然出尘的意趣。等到他感伤时事，醒时叹息隐隐忧虑，那么他的心没有一天不在朝廷。他急切地唯恐自己的主张最终不能施行。唉，可悲啊！"于是题写匾额为"曲江之楼"，并写信嘱托我写一篇记。</p>
+                </div>
+                
+                <div class="question">
+                    <div>
+                        <span class="question-number">7-8</span>
+                        <span>选择题（题目略）（<span class="points">4分</span>）</span>
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer7')">显示答案</button>
+                    <button class="analysis-btn" onclick="toggleAnalysis('analysis7')">详细解析</button>
+                    
+                    <div class="answer-box" id="answer7">
+                        <p><strong>参考答案：</strong><span class="highlight">A & D</span></p>
+                    </div>
+                    
+                    <div class="analysis-box" id="analysis7">
+                        <p><strong>解题思路：</strong></p>
+                        <p>1. 文言文选择题考查实词理解、虚词用法、文意理解等。</p>
+                        <p>2. 做题时先通读全文，理解大意，再结合具体语境分析选项。</p>
+                        <p>3. 注意选项中是否有词类活用、古今异义、一词多义等现象。</p>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div>
+                        <span class="question-number">9</span>
+                        <span>断句题（题目略）（<span class="points">2分</span>）</span>
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer9')">显示答案</button>
+                    <button class="analysis-btn" onclick="toggleAnalysis('analysis9')">详细解析</button>
+                    
+                    <div class="answer-box" id="answer9">
+                        <p><strong>参考答案：</strong></p>
+                        <p>是则是非邪正之实/乃天理之固然/而人心之不可已者</p>
+                    </div>
+                    
+                    <div class="analysis-box" id="analysis9">
+                        <p><strong>解题思路：</strong></p>
+                        <p>1. 文言断句要理解句意，注意句子结构。</p>
+                        <p>2. "是则是非邪正之实"是一个判断句，"乃天理之固然"是对前句的解释，"而人心之不可已者"是转折。</p>
+                        <p>3. 可以借助虚词"乃""而"来帮助断句。</p>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div>
+                        <span class="question-number">10</span>
+                        <span>翻译句子。（<span class="points">4分</span>）</span>
+                    </div>
+                    <div class="question-content">
+                        <p>（1）予读敬夫之书，而知兹楼之胜。</p>
+                        <p>（2）无以写山川之美、宾友之咏，而庶几或如范公之记岳阳。</p>
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer10')">显示答案</button>
+                    <button class="analysis-btn" onclick="toggleAnalysis('analysis10')">详细解析</button>
+                    
+                    <div class="answer-box" id="answer10">
+                        <p><strong>参考答案：</strong></p>
+                        <p>（1）<span class="highlight">我看了敬夫来信，得知此楼的佳处。</span></p>
+                        <p>（2）<span class="highlight">无法像范仲淹写《岳阳楼记》那样，描写群山众流、风光景物、朝朝暮暮、一年四季的变化。</span></p>
+                    </div>
+                    
+                    <div class="analysis-box" id="analysis10">
+                        <p><strong>解题思路：</strong></p>
+                        <p>1. 文言翻译要做到"信、达、雅"：准确、通顺、有文采。</p>
+                        <p>2. 注意重点词语："予"译为"我"，"书"译为"信"，"胜"译为"佳处、美景"。</p>
+                        <p>3. 第(2)句中"无以"译为"无法"，"庶几"译为"差不多、或许"，"范公之记岳阳"指范仲淹的《岳阳楼记》。</p>
+                        <p class="key-point">关键点：文言翻译要落实关键字词，注意特殊句式和句子通顺。</p>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div>
+                        <span class="question-number">11</span>
+                        <span>问答题（题目略）（<span class="points">4分</span>）</span>
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer11')">显示答案</button>
+                    <button class="analysis-btn" onclick="toggleAnalysis('analysis11')">详细解析</button>
+                    
+                    <div class="answer-box" id="answer11">
+                        <p><strong>参考答案：</strong></p>
+                        <p>①朱熹读了张敬夫来信，得知登临曲江楼能够看到许多佳景，于是<span class="highlight">渴望与敬夫同游，在楼上纵览江山，饮酒咏诗</span>。</p>
+                        <p>②朱熹因为张敬夫提到了张九龄的经历，想到了读过他书的人都会对是非曲直有所感悟，想到<span class="highlight">只要登上此楼的人，都能够从登临眺望中得到感悟、收获</span>。</p>
+                    </div>
+                    
+                    <div class="analysis-box" id="analysis11">
+                        <p><strong>解题思路：</strong></p>
+                        <p>1. 这类题目需要从原文中筛选信息，并进行概括。</p>
+                        <p>2. 第一点从"思得一与敬夫相从游于其上，瞻眺江山，览观形制，然后举酒相属"可以概括出。</p>
+                        <p>3. 第二点需要理解张九龄(曲江公)的经历给后人带来的启发，以及登高望远给人的感悟。</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 名著阅读 -->
+            <div class="question">
+                <div>
+                    <span class="question-number">12-14</span>
+                    <span>《儒林外史》阅读。（<span class="points">11分</span>）</span>
+                </div>
+                
+                <div class="question">
+                    <div>
+                        <span class="question-number">12</span>
+                        <span>《儒林外史》中塑造了许多贵公子的形象，而杜少卿和他的哥哥______（填人名）就是其中最负盛名的两位。请你概括出一个与杜少卿的哥哥相关的故事情节：______。（<span class="points">3分</span>）</span>
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer12')">显示答案</button>
+                    <button class="analysis-btn" onclick="toggleAnalysis('analysis12')">详细解析</button>
+                    
+                    <div class="answer-box" id="answer12">
+                        <p><strong>参考答案：</strong></p>
+                        <p>杜少卿和他的哥哥<span class="highlight">杜慎卿</span>就是其中最负盛名的两位。</p>
+                        <p>相关情节：<span class="highlight">杜慎卿同鲍廷玺商议，将众多戏子召集起来开莫愁湖亭大会，挑选色艺俱全的人，最后选出了前三名，分别是：郑魁官、葛来官、王留歌。</span></p>
+                    </div>
+                    
+                    <div class="analysis-box" id="analysis12">
+                        <p><strong>解题思路：</strong></p>
+                        <p>1. 本题考查对《儒林外史》人物关系的记忆。</p>
+                        <p>2. 杜慎卿是杜少卿的堂兄，两人都是书中的贵公子形象，但性格不同。</p>
+                        <p>3. 杜慎卿的相关情节有：莫愁湖亭大会选戏子、寻访男美等。</p>
+                        <div class="reading-tips">
+                            <p><strong>阅读小贴士：</strong>《儒林外史》人物众多，可以制作人物关系图帮助记忆。</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div>
+                        <span class="question-number">13</span>
+                        <span>有人说杜少卿身上有作者吴敬梓的影子，你喜欢这个人物吗？请结合原著或选文陈述理由（至少两点）。（<span class="points">4分</span>）</span>
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer13')">显示答案</button>
+                    <button class="analysis-btn" onclick="toggleAnalysis('analysis13')">详细解析</button>
+                    
+                    <div class="answer-box" id="answer13">
+                        <p><strong>参考答案：</strong></p>
+                        <p>例：我喜欢杜少卿这个人物。</p>
+                        <p>1. 因为杜少卿<span class="highlight">仗义疏财，平等爱人</span>。比如，娄太爷其实不过是他家先尊的一个门客，少卿却把他养在家里当祖宗看待，亲自侍奉汤药。他得知杨裁缝丧母缺钱，又把衣服当了予以接济。</p>
+                        <p>2. 他具有<span class="highlight">初步的民主主义思想</span>，如他反对歧视妇女，反对纳妾，这在当时那个年代难能可贵。选文中写到他携妻之手游园，这表现了杜少卿不在乎世人的眼光，敢于表现自己真性情的处世态度，也是他反礼教的一种表现。</p>
+                    </div>
+                    
+                    <div class="analysis-box" id="analysis13">
+                        <p><strong>解题思路：</strong></p>
+                        <p>1. 这是一道开放性题目，但需要结合原著内容来回答。</p>
+                        <p>2. 首先要明确表态：喜欢或不喜欢。</p>
+                        <p>3. 然后从人物性格、行为、思想等方面阐述理由，每一点都要有具体事例支撑。</p>
+                        <p>4. 杜少卿的主要特点：淡泊功名、仗义疏财、尊重女性、反对封建礼教等。</p>
+                        <p class="key-point">关键点：结合具体情节分析人物形象，做到有理有据。</p>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div>
+                        <span class="question-number">14</span>
+                        <span>《儒林外史》不仅具有深邃的主旨，在小说艺术上也达到了很高的境界，请你结合原著说说这部小说在艺术特色上值得我们借鉴的地方。（至少两点）（<span class="points">4分</span>）</span>
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer14')">显示答案</button>
+                    <button class="analysis-btn" onclick="toggleAnalysis('analysis14')">详细解析</button>
+                    
+                    <div class="answer-box" id="answer14">
+                        <p><strong>参考答案：</strong></p>
+                        <p>例：</p>
+                        <p>1. <span class="highlight">小说的讽刺艺术值得借鉴</span>，比如范进中举的故事，作者用夸张的手法写范进中举喜极而疯来表现自己对这一类读书人的无情鞭挞及对科举制度的深切痛恨和无情批判。</p>
+                        <p>2. <span class="highlight">白描手法的运用</span>。《儒林外史》通过精确的白描，写出"常见""公然""不以为奇"的人事的矛盾、不和谐，显示出其蕴含的意义。</p>
+                        <p>3. <span class="highlight">真切传神的细节描写</span>。作者通过真切而又传神的细节描写，揭示各种人物丰富复杂的内心活动和独特的行动，反映各类社会矛盾。比如，马二先生心地善良，慷慨疏财，仗义扶危是他性格的主要方面，但同时他也有迂腐的缺点，在游西湖的过程中，表现得十分明显。</p>
+                    </div>
+                    
+                    <div class="analysis-box" id="analysis14">
+                        <p><strong>解题思路：</strong></p>
+                        <p>1. 本题考查对《儒林外史》艺术特色的理解。</p>
+                        <p>2. 需要掌握小说常见的艺术手法：讽刺手法、白描手法、细节描写、对比手法、结构特色等。</p>
+                        <p>3. 回答时先点明艺术特色，再结合具体例子分析，最后说明表达效果。</p>
+                        <div class="reading-tips">
+                            <p><strong>阅读小贴士：</strong>《儒林外史》是中国古代讽刺小说的巅峰之作，其艺术手法对后世影响深远。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>九年级语文第三单元自测讲评 · 祝同学们学习进步！</p>
+            <p>温馨提示：点击"显示答案"查看参考答案，点击"详细解析"查看解题思路和方法。</p>
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const answerBox = document.getElementById(id);
+            if (answerBox.style.display === "block") {
+                answerBox.style.display = "none";
+                event.target.textContent = "显示答案";
+            } else {
+                answerBox.style.display = "block";
+                event.target.textContent = "隐藏答案";
+            }
+        }
+        
+        function toggleAnalysis(id) {
+            const analysisBox = document.getElementById(id);
+            if (analysisBox.style.display === "block") {
+                analysisBox.style.display = "none";
+                event.target.textContent = "详细解析";
+            } else {
+                analysisBox.style.display = "block";
+                event.target.textContent = "隐藏解析";
+            }
+        }
+        
+        // 页面加载后，将所有答案和解析框隐藏
+        document.addEventListener('DOMContentLoaded', function() {
+            const answerBoxes = document.querySelectorAll('.answer-box, .analysis-box');
+            answerBoxes.forEach(box => {
+                box.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>
